@@ -1,7 +1,17 @@
+import os
 from imapclient import IMAPClient
+from dotenv import load_dotenv,  find_dotenv
 import pyzmail
 
+load_dotenv()
+print("ENV FILE LOCATION:", find_dotenv())
 
+HOST = "imap.gmail.com"
+USERNAME = os.getenv("EMAIL")
+PASSWORD = os.getenv("PASSWORD")
+
+print("EMAIL:", USERNAME)
+print("PASSWORD:", PASSWORD)
 
 def read_latest():
     server = IMAPClient(HOST)
